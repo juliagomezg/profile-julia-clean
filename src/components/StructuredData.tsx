@@ -124,12 +124,12 @@ export default function StructuredData() {
         "author": {
           "@id": "https://juliagomezg.dev/#person"
         },
-        "genre": "Fiction",
+        "genre": "Negocios",
         "inLanguage": "es-ES",
         "workExample": {
           "@type": "CreativeWork",
-          "name": "Próximo libro sobre narrativa e IA",
-          "description": "Obra que explora la evolución de la narrativa humana en la era de la inteligencia artificial",
+          "name": "Próximo libro sobre emprender en tiempos de IA",
+          "description": "Libro sobre emprender en tiempos de inteligencia artificial",
           "dateExpected": "2026",
           "workStatus": "En progreso"
         }

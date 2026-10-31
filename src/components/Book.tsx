@@ -11,8 +11,8 @@ export default function Book() {
       </blockquote>
       <span className="h-12 w-px bg-line2" />
       <p className="mb-9 mt-11 max-w-[390px] text-center text-[14.5px] leading-[1.65] text-muted [text-wrap:pretty]">
-        Un libro en proceso sobre la intersección entre escritura creativa e inteligencia artificial. Déjame tu correo y
-        te aviso cuando salga.
+        Un libro en proceso sobre emprender en tiempos de inteligencia artificial. Déjame tu correo y te aviso cuando
+        salga.
       </p>
       <BookWaitlist />
     </section>
