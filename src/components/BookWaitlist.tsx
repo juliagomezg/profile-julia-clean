@@ -36,14 +36,14 @@ export default function BookWaitlist() {
 
   if (status === 'ok') {
     return (
-      <p role="status" className="text-center text-[14.5px] text-accent">
+      <p role="status" className="rounded-[11px] bg-white/10 px-5 py-4 text-[15px] font-medium text-white">
         Listo. Te aviso en cuanto salga el libro.
       </p>
     )
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex w-full max-w-[420px] flex-col gap-4">
+    <form onSubmit={submit} noValidate className="flex w-full max-w-[460px] flex-col gap-3">
       {/* Honeypot para bots, invisible para personas */}
       <input
         type="text"
@@ -55,7 +55,7 @@ export default function BookWaitlist() {
         onChange={(e) => setWebsite(e.target.value)}
         className="absolute left-[-9999px] h-px w-px opacity-0"
       />
-      <div className="flex flex-wrap items-end gap-4">
+      <div className="flex flex-wrap gap-2.5">
         <input
           type="email"
           placeholder="tu@email.com"
@@ -65,19 +65,19 @@ export default function BookWaitlist() {
             setEmail(e.target.value)
             if (status !== 'loading') setStatus('idle')
           }}
-          className={`min-w-0 flex-[1_1_220px] border-0 border-b bg-transparent py-3 text-[15px] text-ink outline-none transition-colors focus:border-accent ${
-            status === 'error' ? 'border-[#f0a0a0]' : 'border-line2'
+          className={`min-w-0 flex-[1_1_220px] rounded-[11px] border bg-white/[.06] px-4 py-3.5 text-[15px] text-white outline-none transition-colors placeholder:text-[#8F90A3] focus:border-[#5B8DEF] ${
+            status === 'error' ? 'border-[#f0a0a0]' : 'border-white/20'
           }`}
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="btn-outline flex flex-none items-center gap-2.5 bg-transparent px-6 py-[13px] text-sm font-medium disabled:opacity-60"
+          className="flex flex-none items-center gap-2 rounded-[11px] bg-white px-[22px] py-3.5 text-[15px] font-semibold text-ink disabled:opacity-60"
         >
           {status === 'loading' ? 'Guardando…' : 'Avísame cuando salga'} <span>→</span>
         </button>
       </div>
-      <div className="min-h-[20px] text-center text-[12.5px]">
+      <div className="min-h-[20px] font-mono text-xs">
         {status === 'error' && (
           <span role="alert" className="text-[#f0a0a0]">
             Revisa tu correo, parece incompleto.
@@ -88,7 +88,7 @@ export default function BookWaitlist() {
             No se pudo guardar. Intenta de nuevo en un momento.
           </span>
         )}
-        {(status === 'idle' || status === 'loading') && <span className="text-faint">Solo un correo, cuando salga.</span>}
+        {(status === 'idle' || status === 'loading') && <span className="text-[#8F90A3]">Solo un correo, cuando salga.</span>}
       </div>
     </form>
   )

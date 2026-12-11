@@ -1,34 +1,26 @@
 import { navLinks } from '@/content/site'
-import ThemeToggle from './ThemeToggle'
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-20 bg-bg-blur backdrop-blur-[12px]">
-      <div className="flex items-center justify-between gap-6 border-b border-line px-gutter py-3">
-        <a href="#top" className="flex-none whitespace-nowrap font-serif text-[21px] tracking-[-0.01em] text-ink">
-          Julia Gómez
+    <nav className="sticky top-0 z-20 border-b border-line bg-[rgba(244,244,247,.86)] backdrop-blur-[12px]">
+      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-6 py-3">
+        <a href="#top" className="flex items-center gap-2.5 text-[15px] font-semibold">
+          <span className="grid h-7 w-7 place-items-center rounded-[7px] bg-ink font-display text-[11px] font-black text-white">
+            JG
+          </span>
+          <span>Julia Gómez</span>
         </a>
-        <nav className="scrollbar-hide flex min-w-0 flex-auto [justify-content:safe_center] gap-[clamp(14px,2vw,32px)] overflow-x-auto text-[12.5px] uppercase tracking-[clamp(0.08em,1vw,0.16em)] text-muted">
+        <div className="flex flex-wrap items-center gap-x-[22px] gap-y-2 text-sm text-[#4A4B5C]">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="whitespace-nowrap transition-colors hover:text-ink">
+            <a key={l.href} href={l.href} className="hidden transition-colors hover:text-blue md:inline">
               {l.label}
             </a>
           ))}
-        </nav>
-        <div className="flex flex-none items-center gap-5">
-          <ThemeToggle />
-          <a
-            href="#contacto"
-            className="btn-outline whitespace-nowrap px-[17px] py-[9px] text-[12.5px] uppercase tracking-[0.16em]"
-          >
+          <a href="#contacto" className="rounded-[9px] bg-ink px-4 py-[9px] text-[13px] font-semibold text-white">
             Contacto
           </a>
         </div>
       </div>
-      <div className="flex flex-wrap justify-between gap-x-6 gap-y-1.5 border-b border-line px-gutter py-[11px] text-xs uppercase tracking-[0.16em] text-faint">
-        <span>Hermosillo, Sonora · México</span>
-        <span>Product builder · Creativa · Escritora</span>
-      </div>
-    </header>
+    </nav>
   )
 }

@@ -1,23 +1,26 @@
 import type { Metadata } from 'next'
-import { Inter, DM_Serif_Display } from 'next/font/google'
+import { Anybody, Figtree, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import StructuredData from '@/components/StructuredData'
 
-const inter = Inter({ 
+const anybody = Anybody({
+  subsets: ['latin'],
+  weight: 'variable',
+  axes: ['wdth'],
+  variable: '--font-anybody',
+})
+
+const figtree = Figtree({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-figtree',
+})
+
+const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-inter',
+  variable: '--font-jetbrains',
 })
-
-const dmSerif = DM_Serif_Display({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-dm-serif',
-})
-
-// Aplica el tema guardado antes del primer pintado para evitar parpadeo
-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}`
 
 export const viewport = {
   width: 'device-width',
@@ -111,11 +114,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={`${inter.variable} ${dmSerif.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="font-sans overflow-x-hidden">
+    <html lang="es" className={`${anybody.variable} ${figtree.variable} ${jetbrains.variable}`}>
+      <body className="overflow-x-hidden font-sans">
         <StructuredData />
         {children}
       </body>
