@@ -1,26 +1,11 @@
 import type { Metadata } from 'next'
-import { Anybody, Figtree, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import StructuredData from '@/components/StructuredData'
 
-const anybody = Anybody({
-  subsets: ['latin'],
-  weight: 'variable',
-  axes: ['wdth'],
-  variable: '--font-anybody',
-})
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-figtree',
-})
-
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-jetbrains',
-})
+// Las fuentes se cargan desde Google Fonts con <link>: el cargador de next/font
+// de Next 14.1 falla en el build de Vercel con algunas de ellas.
+const FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'
 
 export const viewport = {
   width: 'device-width',
@@ -114,7 +99,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={`${anybody.variable} ${figtree.variable} ${jetbrains.variable}`}>
+    <html lang="es">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTS_URL} />
+      </head>
       <body className="overflow-x-hidden font-sans">
         <StructuredData />
         {children}
