@@ -1,23 +1,11 @@
 import type { Metadata } from 'next'
-import { Inter, DM_Serif_Display } from 'next/font/google'
 import './globals.css'
 import StructuredData from '@/components/StructuredData'
 
-const inter = Inter({ 
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-inter',
-})
-
-const dmSerif = DM_Serif_Display({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-dm-serif',
-})
-
-// Aplica el tema guardado antes del primer pintado para evitar parpadeo
-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}`
+// Las fuentes se cargan desde Google Fonts con <link>: el cargador de next/font
+// de Next 14.1 falla en el build de Vercel con algunas de ellas.
+const FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'
 
 export const viewport = {
   width: 'device-width',
@@ -111,11 +99,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={`${inter.variable} ${dmSerif.variable}`} suppressHydrationWarning>
+    <html lang="es">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTS_URL} />
       </head>
-      <body className="font-sans overflow-x-hidden">
+      <body className="overflow-x-hidden font-sans">
         <StructuredData />
         {children}
       </body>

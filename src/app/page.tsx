@@ -10,20 +10,18 @@ import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
-    <>
+    <div className="dot-grid min-h-screen">
       <Header />
-      <main id="top">
+      <main>
         <Hero />
-        <div className="mx-auto max-w-page px-gutter">
-          <Disciplines />
-          <Projects />
-          <Book />
-          <Media />
-          <About />
-          <Newsletter />
-        </div>
+        <Disciplines />
+        <Projects />
+        <Book />
+        <Media />
+        <About />
+        <Newsletter />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

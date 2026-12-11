@@ -1,4 +1,4 @@
-import type { Discipline, MediaItem, NavLink, ProjectGroup, Stat } from '@/types'
+import type { Discipline, MediaItem, NavLink, Project, Stat } from '@/types'
 
 const WHATSAPP_MESSAGE = 'Hola Julia 👋 Vengo de juliagomezg.com. Tengo un proyecto y me gustaría contarte de qué se trata.'
 export const WHATSAPP_URL = `https://wa.me/5216621201552?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
@@ -13,10 +13,10 @@ export const navLinks: NavLink[] = [
 ]
 
 export const socialLinks: NavLink[] = [
-  { href: WHATSAPP_URL, label: 'WhatsApp' },
   { href: 'https://linkedin.com/in/juliagomezg', label: 'LinkedIn' },
   { href: 'https://github.com/juliagomezg', label: 'GitHub' },
   { href: 'https://instagram.com/juliagomezg', label: 'Instagram' },
+  { href: NEWSLETTER_URL, label: 'Newsletter' },
 ]
 
 export const stats: Stat[] = [
@@ -27,36 +27,28 @@ export const stats: Stat[] = [
 ]
 
 export const disciplines: Discipline[] = [
-  { num: '01', l1: 'Ecosistemas', l2: 'Digitales', text: 'Sitio + app + sistema como un solo producto con identidad coherente. No páginas sueltas — presencias completas.' },
-  { num: '02', l1: 'Apps &', l2: 'Productos', text: 'De la idea al lanzamiento. Gamificación, dashboards, herramientas internas, MVPs. Lo que imagino, lo construyo.' },
-  { num: '03', l1: 'Identidad', l2: '& Narrativa', text: 'Cada producto que construyo tiene una historia que contar. La creatividad no es decoración — es la estrategia.' },
-  { num: '04', l1: 'Mentoría', l2: 'Tech', text: 'Acompaño a personas que entran al mundo tech. Más de 100 mentorados que hoy construyen sus propias cosas.' },
+  { title: 'Ecosistemas Digitales', color: '#2F6FE8', text: 'Sitio + app + sistema como un solo producto con identidad coherente. No páginas sueltas — presencias completas.' },
+  { title: 'Apps & Productos', color: '#E8428C', text: 'De la idea al lanzamiento. Gamificación, dashboards, herramientas internas, MVPs. Lo que imagino, lo construyo.' },
+  { title: 'Identidad & Narrativa', color: '#22A55B', text: 'Cada producto que construyo tiene una historia que contar. La creatividad no es decoración — es la estrategia.' },
+  { title: 'Mentoría Tech', color: '#F07A1A', text: 'Acompaño a personas que entran al mundo tech. Más de 100 mentorados que hoy construyen sus propias cosas.' },
 ]
 
-export const projectGroups: ProjectGroup[] = [
-  {
-    label: 'Productos propios',
-    items: [
-      { num: '01', title: 'plAIground', text: 'Simulador de carreras con IA real para adolescentes. Tres misiones — analista de fraude, moderadora de contenido, supervisora de flota robótica — donde el usuario ve en qué falla la IA y dónde su juicio importa.', meta: 'Producto propio · She Builds / Lovable', status: 'Live', href: 'https://tryplaiground.lovable.app/' },
-      { num: '02', title: 'Borrador', text: 'Estudio de escritura personal para quienes quieren escribir su primera historia y siempre abandonan. Notas, capítulos, grabaciones de voz, auto-guardado y revisión de amigos — todo en un solo cuaderno digital que no te juzga.', meta: 'Producto propio · En construcción', status: 'En desarrollo' },
-      { num: '03', title: 'Grabadora IA', text: 'Estaba tentada a comprar una grabadora con IA. La construí yo misma. Corre en local, transcribe y procesa audio con modelos propios.', meta: 'Herramienta propia', status: 'Personal' },
-      { num: '04', title: 'Algo se está cocinando', text: 'Un producto para conectar personas con servicios locales — sin intermediarios, sin ruido. En desarrollo activo.', meta: 'Stealth · Hermosillo · 2025', status: 'En beta' },
-    ],
-  },
-  {
-    label: 'Ecosistemas para clientes',
-    items: [
-      { num: '05', title: 'Raspados Tras las Rejas', text: 'Tres productos para una refresquería con 30 años de historia: sitio de marca con eventos y catering, menú digital interactivo con QR, y sistema POS de inventario y ventas instalable como app.', meta: 'Ecosistema digital · Hermosillo', status: '3 productos', href: 'https://www.raspadostraslasrejas.com/' },
-      { num: '06', title: 'Dra. Lirio Rubí · Odontopediatra', text: 'Sitio con identidad de marca submarina para dentista pediátrica, más app gamificada "Sonrisas con la Dra. Lirio" donde los niños ganan Perlas aprendiendo a cuidar sus dientes.', meta: 'Ecosistema digital · Hermosillo', status: '2 productos', href: 'https://draliriorubiodontopediatra.com/' },
-      { num: '07', title: 'Dr. Reynoso · Cirujano Plástico', text: 'Presencia digital para especialista en rinoplastia y rejuvenecimiento facial. SEO técnico, schema markup, integración con Doctoralia y WhatsApp.', meta: 'Sitio de alta especialidad · En curso', status: 'En curso', href: 'https://posicion-cero-reynoso.vercel.app/' },
-    ],
-  },
+export const RASPADOS_CASE_PATH = '/proyectos/raspados-tras-las-rejas'
+
+export const projects: Project[] = [
+  { kind: 'propio', title: 'plAIground', text: 'Simulador de carreras con IA real para adolescentes. Tres misiones — analista de fraude, moderadora de contenido, supervisora de flota robótica — donde el usuario ve en qué falla la IA y dónde su juicio importa.', group: 'Producto propio', meta: 'She Builds / Lovable', status: 'Live', dot: '#22A55B', href: 'https://tryplaiground.lovable.app/' },
+  { kind: 'propio', title: 'Borrador', text: 'Estudio de escritura personal para quienes quieren escribir su primera historia y siempre abandonan. Notas, capítulos, grabaciones de voz, auto-guardado y revisión de amigos — todo en un solo cuaderno digital que no te juzga.', group: 'Producto propio', meta: 'En construcción', status: 'En desarrollo', dot: '#F07A1A' },
+  { kind: 'propio', title: 'Grabadora IA', text: 'Estaba tentada a comprar una grabadora con IA. La construí yo misma. Corre en local, transcribe y procesa audio con modelos propios.', group: 'Herramienta propia', meta: 'Local', status: 'Personal', dot: '#2F6FE8' },
+  { kind: 'propio', title: 'Algo se está cocinando', text: 'Un producto para conectar personas con servicios locales — sin intermediarios, sin ruido. En desarrollo activo.', group: 'Stealth', meta: 'Hermosillo · 2025', status: 'En beta', dot: '#E8428C' },
+  { kind: 'cliente', title: 'Raspados Tras las Rejas', text: 'Cinco productos para una refresquería con 30 años de historia: sitio de marca con eventos y catering, videojuego, menú digital interactivo con QR, tarjeta para Apple y Google Wallet, y sistema POS instalable como app.', group: 'Ecosistema digital', meta: 'Hermosillo', status: '5 productos', dot: '#7A3FF2', href: 'https://www.raspadostraslasrejas.com/', caseHref: RASPADOS_CASE_PATH },
+  { kind: 'cliente', title: 'Dra. Lirio Rubí · Odontopediatra', text: 'Sitio con identidad de marca submarina para dentista pediátrica, más app gamificada "Sonrisas con la Dra. Lirio" donde los niños ganan Perlas aprendiendo a cuidar sus dientes.', group: 'Ecosistema digital', meta: 'Hermosillo', status: '2 productos', dot: '#7A3FF2', href: 'https://draliriorubiodontopediatra.com/' },
+  { kind: 'cliente', title: 'Dr. Reynoso · Cirujano Plástico', text: 'Presencia digital para especialista en rinoplastia y rejuvenecimiento facial. SEO técnico, schema markup, integración con Doctoralia y WhatsApp.', group: 'Sitio de alta especialidad', meta: 'Doctoralia · WhatsApp', status: 'En curso', dot: '#F07A1A', href: 'https://posicion-cero-reynoso.vercel.app/' },
 ]
 
 export const media: MediaItem[] = [
-  { num: '01', kind: 'Entrevista', title: 'IA y Creatividad', text: 'Una conversación sobre cómo la inteligencia artificial está transformando el proceso creativo y qué significa ser escritora en la era de los modelos generativos.', cta: 'Ver en YouTube', href: 'https://youtu.be/kxUyG7L5FPA' },
-  { num: '02', kind: 'Demo clase', title: 'Metodología Creativa + Tech', text: 'Una sesión práctica que integra metodología creativa con herramientas tecnológicas. Aprende a combinar el pensamiento narrativo con el desarrollo de productos digitales.', cta: 'Ver la demo', href: 'https://youtu.be/T4ABDEDyhuo' },
-  { num: '03', kind: 'Newsletter', title: 'Arte, Creatividad & Tech', text: 'Reflexiones semanales sobre la vida en la intersección del arte y la tecnología. Sin spam, solo ideas que valen la pena. Únete a más de 2.4K personas.', cta: 'Suscribirme', href: NEWSLETTER_URL },
+  { kind: 'Entrevista', color: '#E8428C', title: 'IA y Creatividad', text: 'Una conversación sobre cómo la inteligencia artificial está transformando el proceso creativo y qué significa ser escritora en la era de los modelos generativos.', cta: 'Ver en YouTube', href: 'https://youtu.be/kxUyG7L5FPA' },
+  { kind: 'Demo clase', color: '#2F6FE8', title: 'Metodología Creativa + Tech', text: 'Una sesión práctica que integra metodología creativa con herramientas tecnológicas. Aprende a combinar el pensamiento narrativo con el desarrollo de productos digitales.', cta: 'Ver la demo', href: 'https://youtu.be/T4ABDEDyhuo' },
+  { kind: 'Newsletter', color: '#22A55B', title: 'Arte, Creatividad & Tech', text: 'Reflexiones semanales sobre la vida en la intersección del arte y la tecnología. Sin spam, solo ideas que valen la pena. Únete a más de 2.4K personas.', cta: 'Suscribirme', href: NEWSLETTER_URL },
 ]
 
 export const highlights: string[] = [
