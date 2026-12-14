@@ -155,7 +155,7 @@ export const raspadosCase = {
     { kind: 'propio', title: 'Algo se está cocinando', es: { group: 'Stealth', line: 'Personas y servicios locales, sin intermediarios.' }, en: { group: 'Stealth', line: 'People and local services, no middlemen.' } },
     { kind: 'cliente', title: 'Raspados Tras las Rejas', current: true, link: 'https://www.raspadostraslasrejas.com/', es: { group: 'Ecosistema digital', line: 'Sitio, juego, menú QR, wallet y POS para una refresquería.' }, en: { group: 'Digital ecosystem', line: 'Site, game, QR menu, wallet and POS for a shaved-ice shop.' } },
     { kind: 'cliente', title: 'Dra. Lirio Rubí', link: 'https://draliriorubiodontopediatra.com/', es: { group: 'Ecosistema digital', line: 'Sitio y app gamificada para odontopediatra.' }, en: { group: 'Digital ecosystem', line: 'Site and gamified app for a pediatric dentist.' } },
-    { kind: 'cliente', title: 'Dr. Reynoso', link: 'https://posicion-cero-reynoso.vercel.app/', es: { group: 'Sitio de alta especialidad', line: 'Presencia digital para cirujano plástico.' }, en: { group: 'Specialist site', line: 'Digital presence for a plastic surgeon.' } }
+    { kind: 'cliente', title: 'Dr. Reynoso', es: { group: 'En desarrollo', line: 'Sitio en construcción para cirujano plástico.' }, en: { group: 'In development', line: 'Site in progress for a plastic surgeon.' } }
   ]
 }
 

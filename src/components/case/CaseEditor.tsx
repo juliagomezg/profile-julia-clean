@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
-import { WHATSAPP_URL, socialLinks } from '@/content/site'
+import { RASPADOS_SHOT, WHATSAPP_URL, socialLinks } from '@/content/site'
 import { raspadosCase, type Lang } from '@/content/case-raspados'
 import ShotPlaceholder from '../ShotPlaceholder'
 
@@ -230,7 +230,7 @@ export default function CaseEditor() {
           <figure className="relative mt-8">
             <Gutter>img</Gutter>
             <div className="aspect-video overflow-hidden rounded-lg border border-ed-line2">
-              <ShotPlaceholder label={t.hero.img} url="raspadostraslasrejas.com" />
+              <ShotPlaceholder label={t.hero.img} src={RASPADOS_SHOT} sizes="(max-width: 900px) 100vw, 860px" url="raspadostraslasrejas.com" />
             </div>
             <figcaption className="mt-2.5 flex flex-wrap justify-between gap-3 text-[13px] text-ed-muted">
               <span>
