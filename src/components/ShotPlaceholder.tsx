@@ -1,12 +1,16 @@
+import Image from 'next/image'
+
 interface ShotPlaceholderProps {
   label: string
+  // Captura real; si existe, ocupa el lugar del marco punteado
+  src?: string
   // Dominio a mostrar en la barra de navegador simulada
   url?: string
   className?: string
 }
 
-// Marco para una captura de pantalla que todavía no existe
-export default function ShotPlaceholder({ label, url, className = '' }: ShotPlaceholderProps) {
+// Marco de navegador para la captura de un proyecto (o su lugar vacío)
+export default function ShotPlaceholder({ label, src, url, className = '' }: ShotPlaceholderProps) {
   return (
     <div className={`flex h-full w-full flex-col bg-[#F1F1F5] ${className}`}>
       {url && (
@@ -21,12 +25,24 @@ export default function ShotPlaceholder({ label, url, className = '' }: ShotPlac
           </span>
         </div>
       )}
-      <div
-        className="grid flex-1 place-items-center p-4 text-center font-mono text-xs text-faint"
-        style={{ backgroundImage: 'radial-gradient(#D6D6DE 1px, transparent 1.3px)', backgroundSize: '14px 14px' }}
-      >
-        {label}
-      </div>
+      {src ? (
+        <div className="relative flex-1">
+          <Image
+            src={src}
+            alt={label}
+            fill
+            sizes="(max-width: 768px) 100vw, 420px"
+            className="object-cover object-top"
+          />
+        </div>
+      ) : (
+        <div
+          className="grid flex-1 place-items-center p-4 text-center font-mono text-xs text-faint"
+          style={{ backgroundImage: 'radial-gradient(#D6D6DE 1px, transparent 1.3px)', backgroundSize: '14px 14px' }}
+        >
+          {label}
+        </div>
+      )}
     </div>
   )
 }

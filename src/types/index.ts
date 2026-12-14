@@ -24,6 +24,8 @@ export interface Project {
   href?: string
   // Caso de estudio dentro de este sitio
   caseHref?: string
+  // Captura del proyecto en /public; sin ella se muestra el marco vacío
+  shot?: string
 }
 
 export interface MediaItem {
