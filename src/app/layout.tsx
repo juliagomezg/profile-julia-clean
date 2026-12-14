@@ -1,11 +1,18 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import StructuredData from '@/components/StructuredData'
+import { SITE_URL } from '@/lib/siteUrl'
 
 // Las fuentes se cargan desde Google Fonts con <link>: el cargador de next/font
 // de Next 14.1 falla en el build de Vercel con algunas de ellas.
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'
+
+// Fuentes del caso de Raspados. Van en el <head> de todas las páginas para que
+// el caso no parpadee al cargar; el navegador solo descarga los archivos de
+// fuente que una página usa, así que en la principal solo pesa esta hoja CSS.
+const CASE_FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap'
 
 export const viewport = {
   width: 'device-width',
@@ -15,7 +22,7 @@ export const viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Julia Gómez — Product Builder, Creativa & Escritora',
     template: '%s | Julia Gómez'
@@ -64,13 +71,13 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_VERIFICATION,
   },
   alternates: {
-    canonical: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    canonical: SITE_URL,
   },
   openGraph: {
     type: 'website',
     locale: 'es_ES',
     alternateLocale: 'en_US',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    url: SITE_URL,
     title: 'Julia Gómez - Editorial AI | Escritora & Desarrolladora IA',
     description: 'Explorando la intersección entre narrativa humana e inteligencia artificial. Especialista en machine learning, desarrollo frontend y contenido editorial con IA.',
     siteName: 'Julia Gómez Portfolio',
@@ -104,6 +111,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={FONTS_URL} />
+        <link rel="stylesheet" href={CASE_FONTS_URL} />
       </head>
       <body className="overflow-x-hidden font-sans">
         <StructuredData />
