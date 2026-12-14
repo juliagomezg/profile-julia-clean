@@ -4,7 +4,7 @@ export default function StructuredData() {
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://juliagomezg.dev/#person",
+        "@id": "https://www.juliagomezg.com/#person",
         "name": "Julia Gómez",
         "givenName": "Julia",
         "familyName": "Gómez",
@@ -26,12 +26,12 @@ export default function StructuredData() {
           "TypeScript",
           "React"
         ],
-        "url": "https://juliagomezg.dev",
+        "url": "https://www.juliagomezg.com",
         "image": {
           "@type": "ImageObject",
-          "url": "https://juliagomezg.dev/img/cerebro.png",
-          "width": 400,
-          "height": 400
+          "url": "https://www.juliagomezg.com/img/julia-gomez.png",
+          "width": 497,
+          "height": 502
         },
         "sameAs": [
           "https://linkedin.com/in/juliagomezg",
@@ -46,34 +46,34 @@ export default function StructuredData() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://juliagomezg.dev/#website",
-        "url": "https://juliagomezg.dev",
+        "@id": "https://www.juliagomezg.com/#website",
+        "url": "https://www.juliagomezg.com",
         "name": "Julia Gómez - Editorial AI",
         "description": "Portfolio profesional de Julia Gómez: Escritora, desarrolladora e investigadora de IA",
         "author": {
-          "@id": "https://juliagomezg.dev/#person"
+          "@id": "https://www.juliagomezg.com/#person"
         },
         "inLanguage": "es-ES",
         "copyrightYear": 2025,
         "copyrightHolder": {
-          "@id": "https://juliagomezg.dev/#person"
+          "@id": "https://www.juliagomezg.com/#person"
         }
       },
       {
         "@type": "WebPage",
-        "@id": "https://juliagomezg.dev/#webpage",
-        "url": "https://juliagomezg.dev",
+        "@id": "https://www.juliagomezg.com/#webpage",
+        "url": "https://www.juliagomezg.com",
         "name": "Julia Gómez - Editorial AI | Portfolio",
         "description": "Explorando la intersección entre narrativa humana e inteligencia artificial. Especialista en machine learning, desarrollo frontend y contenido editorial con IA.",
         "isPartOf": {
-          "@id": "https://juliagomezg.dev/#website"
+          "@id": "https://www.juliagomezg.com/#website"
         },
         "about": {
-          "@id": "https://juliagomezg.dev/#person"
+          "@id": "https://www.juliagomezg.com/#person"
         },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://juliagomezg.dev/img/cerebro.png"
+          "url": "https://www.juliagomezg.com/img/cerebro.png"
         },
         "datePublished": "2025-01-01",
         "dateModified": new Date().toISOString(),
@@ -84,25 +84,25 @@ export default function StructuredData() {
               "@type": "ListItem",
               "position": 1,
               "name": "Inicio",
-              "item": "https://juliagomezg.dev"
+              "item": "https://www.juliagomezg.com"
             },
             {
               "@type": "ListItem", 
               "position": 2,
               "name": "Proyectos",
-              "item": "https://juliagomezg.dev/#projects"
+              "item": "https://www.juliagomezg.com/#projects"
             },
             {
               "@type": "ListItem",
               "position": 3, 
               "name": "Sobre mí",
-              "item": "https://juliagomezg.dev/#about"
+              "item": "https://www.juliagomezg.com/#about"
             },
             {
               "@type": "ListItem",
               "position": 4,
               "name": "Contacto", 
-              "item": "https://juliagomezg.dev/#contact"
+              "item": "https://www.juliagomezg.com/#contact"
             }
           ]
         }
@@ -112,7 +112,7 @@ export default function StructuredData() {
         "name": "Content AI Generator",
         "description": "Sistema de inteligencia artificial que genera contenido editorial personalizado, combinando modelos de lenguaje con técnicas de storytelling humano.",
         "author": {
-          "@id": "https://juliagomezg.dev/#person"
+          "@id": "https://www.juliagomezg.com/#person"
         },
         "genre": "AI Development",
         "inLanguage": "es-ES"
@@ -122,7 +122,7 @@ export default function StructuredData() {
         "name": "La Puerta de mi Pueblo",
         "description": "Obra literaria que explora las conexiones entre tradición y modernidad, narrando historias que conectan generaciones a través de la tecnología.",
         "author": {
-          "@id": "https://juliagomezg.dev/#person"
+          "@id": "https://www.juliagomezg.com/#person"
         },
         "genre": "Negocios",
         "inLanguage": "es-ES",

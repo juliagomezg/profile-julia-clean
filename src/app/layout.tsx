@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     'storytelling',
     'tech mentoring'
   ],
-  authors: [{ name: 'Julia Gómez', url: 'https://juliagomezg.dev' }],
+  authors: [{ name: 'Julia Gómez', url: 'https://www.juliagomezg.com' }],
   creator: 'Julia Gómez',
   publisher: 'Julia Gómez',
   formatDetection: {
