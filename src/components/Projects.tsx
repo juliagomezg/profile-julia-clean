@@ -1,58 +1,87 @@
-import { projectGroups } from '@/content/site'
-import type { Project } from '@/types'
-import SectionHeader from './SectionHeader'
+'use client'
 
-const total = projectGroups.reduce((n, g) => n + g.items.length, 0)
+import { useState } from 'react'
+import { projects } from '@/content/site'
+import type { ProjectKind } from '@/types'
+import SectionTitle from './SectionTitle'
+import ShotPlaceholder from './ShotPlaceholder'
 
-function ProjectRow({ p }: { p: Project }) {
-  const linked = Boolean(p.href)
-  const content = (
-    <>
-      <span className="w-16 flex-[0_0_64px] font-serif text-lg leading-[1.6] text-num">{p.num}</span>
-      <div className="flex max-w-[420px] flex-[1_1_360px] flex-col gap-2">
-        <h3 className="font-serif text-2xl font-normal leading-[1.25] text-ink transition-colors duration-[250ms] group-hover:text-accent">
-          {p.title}
-        </h3>
-        <p className="text-[14.5px] leading-[1.7] text-muted [text-wrap:pretty]">{p.text}</p>
-      </div>
-      <div className="flex flex-[1_1_240px] flex-col gap-1 pl-[clamp(0px,6vw,92px)]">
-        <span className="text-xs uppercase tracking-[0.14em] text-faint">{p.meta}</span>
-        <span className="text-[12.5px] text-accent">{p.status}</span>
-      </div>
-      <span className="flex-[0_0_24px] text-right text-base leading-[1.4] text-faint transition-[color,transform] duration-[250ms] group-hover:translate-x-1 group-hover:text-accent">
-        {linked ? '→' : '—'}
-      </span>
-    </>
-  )
+type Filter = 'todos' | ProjectKind
 
-  const rowClass = 'flex flex-wrap gap-x-6 gap-y-3 border-b border-line pb-[38px] pt-9'
+const filters: { id: Filter; label: string }[] = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'propio', label: 'Productos propios' },
+  { id: 'cliente', label: 'Para clientes' },
+]
 
-  if (!linked) return <div className={`${rowClass} cursor-default`}>{content}</div>
-
-  return (
-    <a
-      href={p.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group ${rowClass} transition-colors duration-[250ms] hover:bg-bg2`}
-    >
-      {content}
-    </a>
-  )
-}
+const pad = (n: number) => String(n).padStart(2, '0')
+const domain = (href: string) => new URL(href).hostname.replace(/^www\./, '')
 
 export default function Projects() {
+  const [filter, setFilter] = useState<Filter>('todos')
+  const numbered = projects.map((p, i) => ({ ...p, num: pad(i + 1) }))
+  const shown = filter === 'todos' ? numbered : numbered.filter((p) => p.kind === filter)
+
+  const filterBar = (
+    <div className="card flex flex-wrap gap-1.5 rounded-full p-[5px]">
+      {filters.map((f) => {
+        const count = f.id === 'todos' ? projects.length : projects.filter((p) => p.kind === f.id).length
+        const active = filter === f.id
+        return (
+          <button
+            key={f.id}
+            onClick={() => setFilter(f.id)}
+            aria-pressed={active}
+            className={`rounded-full px-4 py-2 text-sm ${active ? 'bg-ink font-semibold text-white' : 'font-medium text-body'}`}
+          >
+            {f.label} <span className="font-mono text-xs opacity-55">{pad(count)}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+
   return (
-    <section id="proyectos" className="flex flex-col gap-14 pb-[72px] pt-14">
-      <SectionHeader label="Proyectos" count={`${String(total).padStart(2, '0')} builds`} />
-      {projectGroups.map((g) => (
-        <div key={g.label} className="flex flex-col">
-          <span className="border-b border-line pb-4 text-xs uppercase tracking-[0.16em] text-accent">{g.label}</span>
-          {g.items.map((p) => (
-            <ProjectRow key={p.num} p={p} />
-          ))}
-        </div>
-      ))}
+    <section id="proyectos" className="mx-auto max-w-page px-6 py-[72px]">
+      <SectionTitle kicker={`02 · ${pad(projects.length)} builds`} title="Proyectos" aside={filterBar} />
+
+      <div className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(min(100%,350px),1fr))] gap-[18px]">
+        {shown.map((p) => (
+          <article key={p.title} className="card flex flex-col rounded-[20px] p-3">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+              <ShotPlaceholder label={`Captura · ${p.title}`} url={p.href && domain(p.href)} />
+            </div>
+            <div className="flex flex-1 flex-col px-2.5 pb-3 pt-[18px]">
+              <div className="font-mono text-xs text-soft">
+                {p.num} · {p.group}
+              </div>
+              <h3 className="display-bold mb-2 mt-2.5 text-2xl leading-[1.1]">{p.title}</h3>
+              <p className="text-[15px] leading-[1.55] text-muted [text-wrap:pretty]">{p.text}</p>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-2.5 pt-[18px]">
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="flex items-center gap-1.5 rounded-full bg-chip px-[11px] py-[5px] text-xs font-semibold">
+                    <span className="h-[7px] w-[7px] rounded-full" style={{ background: p.dot }} />
+                    {p.status}
+                  </span>
+                  <span className="rounded-full bg-chip px-[11px] py-[5px] text-xs text-muted">{p.meta}</span>
+                </div>
+                <div className="flex gap-4 text-sm font-semibold">
+                  {p.caseHref && (
+                    <a href={p.caseHref} className="text-blue hover:underline">
+                      Ver caso →
+                    </a>
+                  )}
+                  {p.href && (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="hover:text-blue">
+                      {p.caseHref ? 'Sitio ↗' : 'Ver →'}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }

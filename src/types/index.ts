@@ -4,34 +4,35 @@ export interface Stat {
 }
 
 export interface Discipline {
-  num: string
-  l1: string
-  l2: string
-  text: string
-}
-
-export interface Project {
-  num: string
   title: string
   text: string
-  meta: string
-  status: string
-  // Sin href, la fila se muestra con "—" y sin hover
-  href?: string
+  color: string
 }
 
-export interface ProjectGroup {
-  label: string
-  items: Project[]
+export type ProjectKind = 'propio' | 'cliente'
+
+export interface Project {
+  kind: ProjectKind
+  title: string
+  text: string
+  group: string
+  meta: string
+  status: string
+  // Color del punto de estado
+  dot: string
+  // Sitio en vivo; sin él la tarjeta no muestra enlace externo
+  href?: string
+  // Caso de estudio dentro de este sitio
+  caseHref?: string
 }
 
 export interface MediaItem {
-  num: string
   kind: string
   title: string
   text: string
   cta: string
   href: string
+  color: string
 }
 
 export interface NavLink {
