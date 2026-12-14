@@ -6,19 +6,13 @@ export default function manifest() {
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
-    theme_color: '#5a91ef',
+    theme_color: '#1B1C2B',
     orientation: 'portrait-primary',
     categories: ['business', 'education', 'portfolio'],
     lang: 'es-ES',
     icons: [
       {
-        src: '/img/cerebro.png',
-        sizes: '192x192',
-        type: 'image/png',
-        purpose: 'maskable'
-      },
-      {
-        src: '/img/cerebro.png',
+        src: '/icon.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any'
