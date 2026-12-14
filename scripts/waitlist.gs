@@ -2,6 +2,12 @@
 // Pegar en Extensiones → Apps Script de la hoja de Google y publicar como app web.
 // En Configuración del proyecto → Propiedades del script, agregar WAITLIST_SECRET
 // con el mismo valor que la variable de entorno en Vercel.
+// Tras cambiar este código: Implementar → Gestionar implementaciones → editar →
+// Versión: nueva versión. Así la URL /exec se mantiene igual.
+
+// Tope total de correos nuevos por hora, sin importar desde dónde lleguen.
+// Frena a quien cambie de IP para saltarse el límite del firewall de Vercel.
+var MAX_NEW_PER_HOUR = 50;
 
 function doPost(e) {
   try {
@@ -21,7 +27,14 @@ function doPost(e) {
       var existing = sheet.getLastRow() > 1
         ? sheet.getRange(2, 2, sheet.getLastRow() - 1, 1).getValues().map(function (r) { return r[0]; })
         : [];
-      if (existing.indexOf(email) === -1) sheet.appendRow([new Date(), email, data.source || '']);
+      if (existing.indexOf(email) === -1) {
+        var cache = CacheService.getScriptCache();
+        var key = 'nuevos_' + Math.floor(Date.now() / 3600000);
+        var count = Number(cache.get(key) || 0);
+        if (count >= MAX_NEW_PER_HOUR) return json({ ok: false, error: 'rate_limited' });
+        sheet.appendRow([new Date(), email, data.source || '']);
+        cache.put(key, String(count + 1), 3600);
+      }
     } finally {
       lock.releaseLock();
     }

@@ -33,6 +33,9 @@ export async function POST(request: NextRequest) {
       cache: 'no-store',
     })
     const data = await res.json().catch(() => null)
+    if (data?.error === 'rate_limited') {
+      return NextResponse.json({ error: 'Demasiados registros, intenta más tarde' }, { status: 429 })
+    }
     if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`)
     return NextResponse.json({ ok: true })
   } catch (error) {
