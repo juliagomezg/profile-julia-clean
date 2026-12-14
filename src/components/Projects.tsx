@@ -49,7 +49,7 @@ export default function Projects() {
         {shown.map((p) => (
           <article key={p.title} className="card flex flex-col rounded-[20px] p-3">
             <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-              <ShotPlaceholder label={`Captura · ${p.title}`} src={p.shot} url={p.href && domain(p.href)} />
+              <ShotPlaceholder label={p.href || p.shot ? `Captura · ${p.title}` : 'En construcción'} src={p.shot} url={p.href && domain(p.href)} />
             </div>
             <div className="flex flex-1 flex-col px-2.5 pb-3 pt-[18px]">
               <div className="font-mono text-xs text-soft">

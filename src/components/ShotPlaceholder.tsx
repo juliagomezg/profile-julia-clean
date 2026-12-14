@@ -4,13 +4,15 @@ interface ShotPlaceholderProps {
   label: string
   // Captura real; si existe, ocupa el lugar del marco punteado
   src?: string
+  // Ancho con que se muestra, para que Next elija el tamaño de la imagen
+  sizes?: string
   // Dominio a mostrar en la barra de navegador simulada
   url?: string
   className?: string
 }
 
 // Marco de navegador para la captura de un proyecto (o su lugar vacío)
-export default function ShotPlaceholder({ label, src, url, className = '' }: ShotPlaceholderProps) {
+export default function ShotPlaceholder({ label, src, sizes = '(max-width: 768px) 100vw, 420px', url, className = '' }: ShotPlaceholderProps) {
   return (
     <div className={`flex h-full w-full flex-col bg-[#F1F1F5] ${className}`}>
       {url && (
@@ -31,7 +33,7 @@ export default function ShotPlaceholder({ label, src, url, className = '' }: Sho
             src={src}
             alt={label}
             fill
-            sizes="(max-width: 768px) 100vw, 420px"
+            sizes={sizes}
             className="object-cover object-top"
           />
         </div>
