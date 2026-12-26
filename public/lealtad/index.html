@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    CONFIGURACIÓN: revisar antes del deploy
+    1) WhatsApp: cambia WHATSAPP_PHONE aquí abajo. Es el único lugar.
+    2) Dominio: https://lealtad.juliagomezg.com
+       Va escrito tal cual en canonical, Open Graph y JSON-LD, porque los
+       buscadores lo leen sin ejecutar JavaScript. Para cambiarlo, busca y
+       reemplaza "lealtad.juliagomezg.com" en public/lealtad/ (4 archivos)
+       y en LEALTAD_HOST de next.config.js.
+  -->
+  <script>
+    // Código de país + número, solo dígitos
+    const WHATSAPP_PHONE = '5216621201552';
+  </script>
+
+  <title>WalletLocal · Tarjetas de Lealtad Digitales en Apple &amp; Google Wallet</title>
+  <meta name="description" content="Tarjetas de lealtad digitales en Apple Wallet y Google Wallet para negocios en Hermosillo y todo México. Sin apps, listas en menos de 48 horas, desde $299 MXN al mes." />
+  <link rel="canonical" href="https://lealtad.juliagomezg.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="WalletLocal" />
+  <meta property="og:title" content="WalletLocal · Tarjetas de Lealtad Digitales en Apple &amp; Google Wallet" />
+  <meta property="og:description" content="Tarjetas de lealtad digitales en Apple Wallet y Google Wallet para negocios en Hermosillo y todo México. Sin apps, listas en menos de 48 horas, desde $299 MXN al mes." />
+  <meta property="og:url" content="https://lealtad.juliagomezg.com/" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Datos estructurados (SEO / GEO / AEO) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://lealtad.juliagomezg.com/#service",
+      "name": "Tarjetas de Lealtad Digitales en Apple Wallet y Google Wallet",
+      "serviceType": "Programa de lealtad digital para negocios locales",
+      "description": "Tarjetas de lealtad digitales en Apple Wallet y Google Wallet para negocios en Hermosillo y todo México. Sin apps, listas en menos de 48 horas, desde $299 MXN al mes.",
+      "url": "https://lealtad.juliagomezg.com/",
+      "provider": {
+        "@type": "Person",
+        "name": "Julia Gómez",
+        "url": "https://www.juliagomezg.com/"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Hermosillo",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Sonora"
+          }
+        },
+        {
+          "@type": "Country",
+          "name": "México"
+        }
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Básico",
+          "description": "1 sucursal, diseño personalizado, QR de mostrador y acumulación de sellos.",
+          "url": "https://lealtad.juliagomezg.com/#paquetes",
+          "price": 299,
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Mensualidad",
+              "price": 299,
+              "priceCurrency": "MXN",
+              "unitCode": "MON",
+              "billingIncrement": 1
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Plan anual (10 meses pagados, 2 gratis)",
+              "price": 2990,
+              "priceCurrency": "MXN",
+              "unitCode": "ANN",
+              "billingIncrement": 1
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Setup único",
+              "price": 790,
+              "priceCurrency": "MXN"
+            }
+          ]
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "description": "Todo lo del Básico, 1 mensaje push al mes, tablero de clientes activos y canje desde el celular del cajero.",
+          "url": "https://lealtad.juliagomezg.com/#paquetes",
+          "price": 399,
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Mensualidad",
+              "price": 399,
+              "priceCurrency": "MXN",
+              "unitCode": "MON",
+              "billingIncrement": 1
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Plan anual (10 meses pagados, 2 gratis)",
+              "price": 3990,
+              "priceCurrency": "MXN",
+              "unitCode": "ANN",
+              "billingIncrement": 1
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Setup único",
+              "price": 1200,
+              "priceCurrency": "MXN"
+            }
+          ]
+        },
+        {
+          "@type": "Offer",
+          "name": "Multi-Sucursal",
+          "description": "Hasta 3 sucursales, diseño premium, notificaciones push ilimitadas y capacitación al equipo. $200 MXN por sucursal extra.",
+          "url": "https://lealtad.juliagomezg.com/#paquetes",
+          "price": 699,
+          "priceCurrency": "MXN",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Mensualidad",
+              "price": 699,
+              "priceCurrency": "MXN",
+              "unitCode": "MON",
+              "billingIncrement": 1
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Plan anual (10 meses pagados, 2 gratis)",
+              "price": 6990,
+              "priceCurrency": "MXN",
+              "unitCode": "ANN",
+              "billingIncrement": 1
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Setup único",
+              "price": 1900,
+              "priceCurrency": "MXN"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lealtad.juliagomezg.com/#faq",
+      "url": "https://lealtad.juliagomezg.com/",
+      "inLanguage": "es-MX",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta una tarjeta de lealtad digital en México?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desde $299 MXN al mes más un setup único de $790 MXN en el plan Básico. El plan Pro cuesta $399 MXN al mes (setup de $1,200 MXN) y el Multi-Sucursal $699 MXN al mes (setup de $1,900 MXN). En el pago anual pagas 10 meses y 2 son gratis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Mis clientes necesitan bajar una app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Todo vive dentro de la app de Wallet que ya viene instalada en su celular. Solo escanean el QR en tu mostrador, ponen su nombre y en 10 segundos ya tienen su tarjeta guardada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En cuánto tiempo queda lista mi tarjeta de lealtad digital?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En menos de 48 horas, una vez que compartes tu logo, los colores de tu marca, cuántos sellos quieres pedir y cuál será el premio."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+  <!-- Fuentes del portafolio: Anybody, Figtree y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Estilos compilados con Tailwind: npm run build:lealtad -->
+  <link rel="stylesheet" href="/lealtad/styles.css" />
+
+  <style>
+    /* Animación suave para los sellos cuando se desbloquean */
+    @keyframes popStamp {
+      0% { transform: scale(0.75); opacity: 0.5; }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .stamp-pop {
+      animation: popStamp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Transición del acordeón de preguntas frecuentes */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="dot-grid text-charcoal font-sans antialiased selection:bg-emeraldBrand/15 selection:text-emeraldBrand">
+
+  <!-- 1. NAVBAR LIMPIA -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-borderWarm/80">
+    <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo tipográfico -->
+      <a href="#inicio" class="flex items-center gap-2 group shrink-0">
+        <span class="w-8 h-8 rounded-[7px] bg-charcoal text-cream flex items-center justify-center display text-[11px] leading-none">
+          JG
+        </span>
+        <div class="flex flex-col leading-tight">
+          <span class="font-semibold text-[15px] text-charcoal">Julia Gómez</span>
+          <span class="font-mono text-[11px] text-muted">WalletLocal</span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación (desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#como-funciona" class="hover:text-charcoal transition-colors">Cómo funciona</a>
+        <a href="#demo" class="hover:text-charcoal transition-colors">Demo</a>
+        <a href="#paquetes" class="hover:text-charcoal transition-colors">Paquetes</a>
+        <a href="#preguntas" class="hover:text-charcoal transition-colors">Preguntas</a>
+      </nav>
+
+      <!-- Botón principal WhatsApp -->
+      <button
+        type="button"
+        onclick="openWhatsAppModal('Consulta general', 'Hola, me interesa información sobre las tarjetas de lealtad digitales para mi negocio.')"
+        class="inline-flex items-center gap-2 bg-charcoal hover:bg-emeraldBrand text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-[11px] transition-all shadow-sm hover:shadow-md active:scale-[0.98] shrink-0"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.39 1.28-1.92 1.36-.49.07-1.12.1-1.8-.11-.42-.13-.96-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.69-.17 1.36z"/>
+        </svg>
+        <span class="hidden sm:inline">Hablar por WhatsApp</span>
+        <span class="sm:hidden">WhatsApp</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- 2. HERO DIVIDIDO (2 COLUMNAS) -->
+    <section class="max-w-page mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:pt-20 sm:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Columna izquierda: Mensaje principal -->
+        <div class="lg:col-span-6 space-y-7 text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-borderWarm text-xs sm:text-sm font-medium text-charcoal">
+            <span class="w-[9px] h-[9px] rounded-sm bg-terracotta"></span>
+            Sin descargar apps · Apple y Google Wallet
+          </div>
+
+          <h1 class="display text-[clamp(38px,4.7vw,60px)] leading-[1.02] text-charcoal">
+            Tus clientes ya no pierden tu
+            <span class="text-emeraldBrand">tarjeta de cartón.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            Lleva tu programa de sellos directo a la billetera de su celular. Tú te enfocas en atender; yo te la entrego lista para usar en <strong class="text-charcoal font-semibold">menos de 48 horas</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a
+              href="#demo"
+              class="inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-emeraldBrand text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-[11px] transition-all shadow-sm hover:shadow-md"
+            >
+              Probar demo en vivo
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+            <a
+              href="#paquetes"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-sand text-charcoal border border-borderWarm font-semibold text-sm sm:text-base px-6 py-3.5 rounded-[11px] transition-colors"
+            >
+              Ver paquetes
+            </a>
+          </div>
+
+          <!-- Prueba rápida / confianza local -->
+          <div class="pt-4 border-t border-borderWarm/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emeraldBrand" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Ideal para cafeterías, barberías y taquerías
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emeraldBrand" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Llave en mano en Hermosillo y todo México
+            </span>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Mockup interactivo Apple / Google Wallet -->
+        <div id="demo" class="lg:col-span-6 scroll-mt-24">
+          <div class="bg-white border border-borderWarm rounded-3xl p-5 sm:p-8 shadow-soft">
+            
+            <!-- Selector de negocio de ejemplo -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-muted">Elige un ejemplo:</span>
+              <div class="inline-flex bg-white p-1 rounded-full border border-borderWarm" role="tablist" aria-label="Ejemplos de negocio">
+                <button type="button" onclick="selectBusiness('cafe')" id="tab-cafe" class="biz-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-charcoal text-white">
+                  ☕ Cafetería
+                </button>
+                <button type="button" onclick="selectBusiness('barber')" id="tab-barber" class="biz-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-muted hover:text-charcoal">
+                  💈 Barbería
+                </button>
+                <button type="button" onclick="selectBusiness('raspados')" id="tab-raspados" class="biz-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-muted hover:text-charcoal">
+                  🍧 Raspados
+                </button>
+              </div>
+            </div>
+
+            <!-- Tarjeta realista estilo Apple / Google Wallet -->
+            <div class="relative border-[1.5px] border-emeraldBrand p-2.5 mt-9 mb-12">
+              <span class="handle -left-[5px] -top-[5px]"></span><span class="handle -right-[5px] -top-[5px]"></span>
+              <span class="handle -left-[5px] -bottom-[5px]"></span><span class="handle -right-[5px] -bottom-[5px]"></span>
+              <span class="absolute -bottom-[31px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[5px] bg-emeraldBrand px-2 py-[3px] font-mono text-[11px] text-white" aria-hidden="true">Apple + Google Wallet</span>
+              <div class="pointer-events-none absolute -top-[30px] right-[8%] flex items-start gap-0.5 z-10" aria-hidden="true">
+                <svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1 L13 8 L7 9.5 L4.5 15 Z" fill="#E8428C" stroke="#fff"/></svg>
+                <span class="mt-3 rounded-md bg-terracotta px-2 py-[3px] text-[11px] font-semibold text-white">Tu cliente</span>
+              </div>
+            <div id="wallet-card" class="rounded-[26px] overflow-hidden shadow-wallet transition-colors duration-300 text-white" style="background: linear-gradient(155deg, #2D3142 0%, #1B1C2B 100%);">
+              
+              <!-- Barra superior Wallet -->
+              <div class="px-5 pt-5 pb-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div id="card-logo" class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-xl">
+                    ☕
+                  </div>
+                  <div>
+                    <p id="card-category" class="text-[10px] uppercase tracking-widest text-white/70 font-semibold">Tarjeta de lealtad</p>
+                    <h3 id="card-name" class="font-bold text-lg leading-tight">Café del Barrio</h3>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] uppercase tracking-wider text-white/70">Sellos</p>
+                  <p id="card-count" class="font-bold text-xl leading-tight tabular-nums">6 / 8</p>
+                </div>
+              </div>
+
+              <!-- Cuadrícula de sellos interactiva -->
+              <div class="px-5 py-4">
+                <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4">
+                  <div id="stamps-grid" class="grid grid-cols-4 gap-3 place-items-center">
+                    <!-- Los sellos se generan dinámicamente con JS -->
+                  </div>
+                  <div id="reward-banner" class="hidden mt-3 text-center text-xs font-bold py-1.5 px-3 rounded-full bg-white text-charcoal shadow-sm">
+                    🎉 ¡Premio desbloqueado! Muéstralo en caja
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detalles del titular y premio -->
+              <div class="px-5 pb-4 grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-white/60">Tu premio</p>
+                  <p id="card-reward" class="font-semibold text-white mt-0.5">1 Latte gratis</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] uppercase tracking-wider text-white/60">Titular</p>
+                  <p class="font-semibold text-white mt-0.5">Cliente Frecuente</p>
+                </div>
+              </div>
+
+              <!-- Pie con QR / código de barras simulado -->
+              <div class="bg-white text-charcoal px-5 py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <!-- Mini QR SVG limpio -->
+                  <svg class="w-11 h-11 shrink-0" viewBox="0 0 36 36" fill="none" aria-label="Código QR de ejemplo">
+                    <rect width="36" height="36" rx="4" fill="#F7F5F0"/>
+                    <rect x="4" y="4" width="10" height="10" rx="1.5" stroke="#1B1C2B" stroke-width="2"/>
+                    <rect x="7" y="7" width="4" height="4" fill="#1B1C2B"/>
+                    <rect x="22" y="4" width="10" height="10" rx="1.5" stroke="#1B1C2B" stroke-width="2"/>
+                    <rect x="25" y="7" width="4" height="4" fill="#1B1C2B"/>
+                    <rect x="4" y="22" width="10" height="10" rx="1.5" stroke="#1B1C2B" stroke-width="2"/>
+                    <rect x="7" y="25" width="4" height="4" fill="#1B1C2B"/>
+                    <rect x="18" y="18" width="4" height="4" fill="#1B1C2B"/>
+                    <rect x="24" y="18" width="4" height="4" fill="#1B1C2B"/>
+                    <rect x="18" y="24" width="4" height="4" fill="#1B1C2B"/>
+                    <rect x="28" y="24" width="4" height="8" fill="#1B1C2B"/>
+                    <rect x="22" y="28" width="4" height="4" fill="#1B1C2B"/>
+                  </svg>
+                  <div class="leading-snug">
+                    <p class="text-[11px] font-bold text-charcoal">Escanea en mostrador</p>
+                    <p id="card-id" class="text-[10px] text-muted font-mono">WL-CAFE-0482</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 text-[10px] font-semibold text-muted">
+                  <span class="px-2 py-1 rounded bg-sand border border-borderWarm">Apple</span>
+                  <span class="px-2 py-1 rounded bg-sand border border-borderWarm">Google</span>
+                </div>
+              </div>
+            </div>
+
+            </div>
+
+            <!-- Botones de simulación -->
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="addStamp()"
+                id="btn-add-stamp"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-emeraldBrand text-white text-sm font-semibold px-5 py-3 rounded-[11px] transition-all shadow-sm active:scale-[0.97]"
+              >
+                <span>+ Simular 1 sello</span>
+              </button>
+              <button
+                type="button"
+                onclick="resetStamps()"
+                class="inline-flex items-center justify-center text-xs font-semibold text-muted hover:text-charcoal px-4 py-2.5 rounded-[11px] border border-borderWarm bg-white transition-colors"
+              >
+                Reiniciar (6/8)
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECCIÓN "¿CÓMO FUNCIONA?" (3 PASOS) -->
+    <section id="como-funciona" class="py-20 sm:py-24 scroll-mt-16">
+      <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14">
+          <p class="kicker mb-2.5">01 · Sin fricción en caja</p>
+          <h2 class="display text-[clamp(34px,5vw,60px)] leading-none text-charcoal">
+            ¿Cómo funciona?
+          </h2>
+          <p class="text-muted mt-3 text-base sm:text-lg">
+            Diseñado para que tu equipo no pierda tiempo explicando nada y tus clientes regresen más seguido.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Paso 1 -->
+          <div class="bg-white border border-borderWarm rounded-[18px] p-7 shadow-soft">
+            <div class="w-9 h-9 rounded-[9px] bg-[#2F6FE8] text-white flex items-center justify-center display text-base mb-6">
+              1
+            </div>
+            <h3 class="display-bold text-[21px] leading-[1.15] text-charcoal mb-2">
+              El cliente escanea el QR en tu mostrador
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Sin bajar ninguna app ni recordar contraseñas. Registro rápido en 10 segundos y la tarjeta se guarda directo en su celular.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="bg-white border border-borderWarm rounded-[18px] p-7 shadow-soft">
+            <div class="w-9 h-9 rounded-[9px] bg-[#E8428C] text-white flex items-center justify-center display text-base mb-6">
+              2
+            </div>
+            <h3 class="display-bold text-[21px] leading-[1.15] text-charcoal mb-2">
+              Acumula sellos con cada visita
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              En cada compra sumas su sello al instante. La tarjeta siempre va en su Apple Wallet o Google Wallet, imposible de olvidar o mojar.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="bg-white border border-borderWarm rounded-[18px] p-7 shadow-soft">
+            <div class="w-9 h-9 rounded-[9px] bg-[#22A55B] text-white flex items-center justify-center display text-base mb-6">
+              3
+            </div>
+            <h3 class="display-bold text-[21px] leading-[1.15] text-charcoal mb-2">
+              Canjea su premio en segundos
+            </h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Cuando completa los sellos, la tarjeta le avisa que tiene un premio listo. Lo canjea en caja y vuelve a empezar el ciclo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECCIÓN PAQUETES (LLAVE EN MANO) -->
+    <section id="paquetes" class="max-w-page mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 scroll-mt-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-xl">
+          <p class="kicker mb-2.5">02 · Precios claros en MXN</p>
+          <h2 class="display text-[clamp(34px,5vw,60px)] leading-none text-charcoal">
+            Elige tu paquete
+          </h2>
+          <p class="text-muted mt-3 text-base">
+            Llave en mano: incluyo el diseño de tu pase y la configuración inicial para que empieces a dar sellos desde el día uno.
+          </p>
+        </div>
+
+        <!-- Toggle Mensual / Anual -->
+        <div class="inline-flex items-center bg-sand border border-borderWarm p-1 rounded-full self-start md:self-auto" role="group" aria-label="Periodicidad de pago">
+          <button
+            type="button"
+            id="btn-monthly"
+            onclick="setBilling('monthly')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-charcoal shadow-sm"
+          >
+            Mensual
+          </button>
+          <button
+            type="button"
+            id="btn-annual"
+            onclick="setBilling('annual')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-muted hover:text-charcoal inline-flex items-center gap-1.5"
+          >
+            Anual
+            <span class="text-[10px] font-bold bg-emeraldBrand/10 text-emeraldBrand px-2 py-0.5 rounded-full">2 meses gratis</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas de precios -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        
+        <!-- Paquete 1: Básico -->
+        <article class="bg-white border border-borderWarm rounded-[18px] p-7 flex flex-col justify-between shadow-soft">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted">Básico</p>
+            <h3 class="display-bold text-[21px] leading-[1.15] text-charcoal mt-1">“Solo Acumulado”</h3>
+            <p class="text-sm text-muted mt-2">Ideal para arrancar rápido y dejar atrás las tarjetas de papel.</p>
+
+            <div class="mt-6 pb-6 border-b border-borderWarm">
+              <div class="flex items-baseline gap-1">
+                <span class="display text-[44px] leading-none text-charcoal" data-monthly="$299" data-annual="$2,990">$299</span>
+                <span class="text-sm text-muted font-medium" data-period>MXN / mes</span>
+              </div>
+              <p class="text-xs text-muted mt-1.5">
+                Setup único: <strong class="text-charcoal">$790 MXN</strong>
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-charcoal">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                1 sucursal
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Diseño personalizado Apple/Google Wallet con tu logo y colores
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                QR de mostrador listo para imprimir
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Registro rápido y acumulación de sellos
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="selectPackage('Básico — Solo Acumulado', '$299 MXN/mes', '$2,990 MXN/año')"
+            class="mt-8 w-full py-3.5 px-5 rounded-[11px] border border-charcoal text-charcoal hover:bg-charcoal hover:text-white text-sm font-semibold transition-colors"
+          >
+            Quiero este paquete
+          </button>
+        </article>
+
+        <!-- Paquete 2: Pro (Más elegido) -->
+        <article class="relative bg-white border-2 border-emeraldBrand rounded-[18px] p-7 flex flex-col justify-between shadow-wallet">
+          <div class="absolute -top-3.5 left-7 bg-emeraldBrand text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+            Más elegido
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emeraldBrand mt-1">Pro</p>
+            <h3 class="display-bold text-[21px] leading-[1.15] text-charcoal mt-1">“Negocio Activo”</h3>
+            <p class="text-sm text-muted mt-2">Para negocios que quieren reactivar clientes y medir resultados.</p>
+
+            <div class="mt-6 pb-6 border-b border-borderWarm">
+              <div class="flex items-baseline gap-1">
+                <span class="display text-[44px] leading-none text-charcoal" data-monthly="$399" data-annual="$3,990">$399</span>
+                <span class="text-sm text-muted font-medium" data-period>MXN / mes</span>
+              </div>
+              <p class="text-xs text-muted mt-1.5">
+                Setup único: <strong class="text-charcoal">$1,200 MXN</strong>
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-charcoal">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Todo lo del Básico</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                1 mensaje push al mes para reactivar clientes
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Tablero simple de clientes activos
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Canje rápido desde el celular del cajero
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Soporte directo por WhatsApp
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="selectPackage('Pro — Negocio Activo', '$399 MXN/mes', '$3,990 MXN/año')"
+            class="mt-8 w-full py-3.5 px-5 rounded-[11px] bg-charcoal hover:bg-emeraldBrand text-white text-sm font-semibold transition-all shadow-sm hover:shadow-md"
+          >
+            Quiero este paquete
+          </button>
+        </article>
+
+        <!-- Paquete 3: Multi-Sucursal -->
+        <article class="bg-white border border-borderWarm rounded-[18px] p-7 flex flex-col justify-between shadow-soft">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted">Multi-Sucursal</p>
+            <h3 class="display-bold text-[21px] leading-[1.15] text-charcoal mt-1">Marca</h3>
+            <p class="text-sm text-muted mt-2">Pensado para negocios con varias ubicaciones y equipo en caja.</p>
+
+            <div class="mt-6 pb-6 border-b border-borderWarm">
+              <div class="flex items-baseline gap-1">
+                <span class="display text-[44px] leading-none text-charcoal" data-monthly="$699" data-annual="$6,990">$699</span>
+                <span class="text-sm text-muted font-medium" data-period>MXN / mes</span>
+              </div>
+              <p class="text-xs text-muted mt-1.5">
+                Setup único: <strong class="text-charcoal">$1,900 MXN</strong> · +$200/sucursal extra
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-charcoal">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Hasta 3 sucursales bajo una misma cuenta
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Pases con diseño premium a la medida
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Notificaciones push ilimitadas
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-emeraldBrand mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Capacitación breve de 20 min a tu equipo
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="selectPackage('Multi-Sucursal / Marca', '$699 MXN/mes', '$6,990 MXN/año')"
+            class="mt-8 w-full py-3.5 px-5 rounded-[11px] border border-charcoal text-charcoal hover:bg-charcoal hover:text-white text-sm font-semibold transition-colors"
+          >
+            Quiero este paquete
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. BANNER DE ROI -->
+    <section class="max-w-page mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
+      <div class="bg-grape text-white rounded-3xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-wallet">
+        <div class="max-w-2xl">
+          <p class="kicker !text-[#D9CCFF] mb-3">Haz la cuenta rápida</p>
+          <h2 class="display text-[clamp(26px,3.2vw,40px)] leading-[1.08] text-white">
+            “Con que 4 o 5 clientes regresen una vez extra al mes por su sello, la mensualidad ya se pagó sola.”
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="openWhatsAppModal('Cotización rápida', 'Hola, quiero cotizar mi tarjeta de lealtad digital para mi negocio.')"
+          class="shrink-0 inline-flex items-center gap-2.5 bg-white hover:bg-sand text-charcoal font-semibold text-sm sm:text-base px-7 py-4 rounded-[11px] transition-all shadow-md active:scale-[0.98]"
+        >
+          Cotizar mi tarjeta por WhatsApp
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Caso real del portafolio -->
+    <section class="max-w-page mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <a href="https://www.juliagomezg.com/proyectos/raspados-tras-las-rejas" class="grid md:grid-cols-2 gap-8 items-center bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 hover:border-emeraldBrand transition-colors">
+        <img src="/img/proyectos/raspados-tras-las-rejas.jpg" loading="lazy" alt="Sitio de Raspados Tras las Rejas" class="w-full aspect-[16/10] object-cover object-top rounded-[14px] border border-borderWarm" />
+        <div>
+          <p class="kicker mb-2.5">Caso real · Hermosillo</p>
+          <h2 class="display text-[clamp(28px,3.4vw,42px)] leading-[1.04] text-charcoal">Raspados Tras las Rejas</h2>
+          <p class="mt-4 text-muted leading-relaxed">Una refresquería con 30 años de historia. Su tarjeta para Apple y Google Wallet es parte del ecosistema digital que construí para ellos.</p>
+          <p class="mt-5 font-semibold text-emeraldBrand">Ver el caso →</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- 6. PREGUNTAS FRECUENTES (ACORDEÓN) -->
+    <section id="preguntas" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 scroll-mt-20">
+      <div class="text-center mb-10">
+        <p class="kicker mb-2.5">03 · Dudas comunes</p>
+        <h2 class="display text-[clamp(34px,5vw,60px)] leading-none text-charcoal">
+          Preguntas frecuentes
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-white border border-borderWarm rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal hover:bg-sand/40 transition-colors">
+            <span>¿Mis clientes necesitan bajar una app?</span>
+            <span class="faq-icon text-xl text-emeraldBrand transition-transform duration-200 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6 text-sm text-muted leading-relaxed">
+            <p class="pb-5">No. Todo vive dentro de la app de Wallet que ya viene instalada en su celular. Solo escanean el QR en tu mostrador, ponen su nombre y en 10 segundos ya tienen su tarjeta guardada.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-white border border-borderWarm rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal hover:bg-sand/40 transition-colors">
+            <span>¿Funciona en iPhone y Android?</span>
+            <span class="faq-icon text-xl text-emeraldBrand transition-transform duration-200 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6 text-sm text-muted leading-relaxed">
+            <p class="pb-5">Sí. El mismo código QR detecta el teléfono del cliente y le agrega la tarjeta en Apple Wallet (iPhone) o Google Wallet (Android) de forma automática.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-white border border-borderWarm rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal hover:bg-sand/40 transition-colors">
+            <span>¿Qué necesito para empezar?</span>
+            <span class="faq-icon text-xl text-emeraldBrand transition-transform duration-200 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6 text-sm text-muted leading-relaxed">
+            <p class="pb-5">Solo tu logo, los colores de tu marca, cuántos sellos quieres pedir y cuál será el premio (por ejemplo: “en 8 cafés, el 9º es gratis”). Con eso te entrego todo listo en menos de 48 horas.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item bg-white border border-borderWarm rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal hover:bg-sand/40 transition-colors">
+            <span>¿Puedo cancelar cuando quiera?</span>
+            <span class="faq-icon text-xl text-emeraldBrand transition-transform duration-200 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6 text-sm text-muted leading-relaxed">
+            <p class="pb-5">Sí, sin contratos forzosos ni letras chiquitas en el plan mensual. Si decides pausar o cancelar, solo me avisas antes de tu siguiente fecha de corte.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item bg-white border border-borderWarm rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal hover:bg-sand/40 transition-colors">
+            <span>¿Cuánto cuesta una tarjeta de lealtad digital en México?</span>
+            <span class="faq-icon text-xl text-emeraldBrand transition-transform duration-200 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6 text-sm text-muted leading-relaxed">
+            <p class="pb-5">Desde $299 MXN al mes más un setup único de $790 MXN en el plan Básico. El plan Pro cuesta $399 MXN al mes (setup de $1,200 MXN) y el Multi-Sucursal $699 MXN al mes (setup de $1,900 MXN). En el pago anual pagas 10 meses y 2 son gratis.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item bg-white border border-borderWarm rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" aria-expanded="false" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal hover:bg-sand/40 transition-colors">
+            <span>¿En cuánto tiempo queda lista mi tarjeta de lealtad digital?</span>
+            <span class="faq-icon text-xl text-emeraldBrand transition-transform duration-200 leading-none">+</span>
+          </button>
+          <div class="faq-content px-6 text-sm text-muted leading-relaxed">
+            <p class="pb-5">En menos de 48 horas, una vez que compartes tu logo, los colores de tu marca, cuántos sellos quieres pedir y cuál será el premio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER MINIMALISTA -->
+  <footer class="border-t border-borderWarm bg-white">
+    <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-charcoal">WalletLocal, por Julia Gómez</span>
+        <span>·</span>
+        <span>Hecho en Hermosillo, Sonora</span>
+      </div>
+      <button
+        type="button"
+        onclick="openWhatsAppModal('Contacto footer', 'Hola, vi tu página de WalletLocal y quiero platicar sobre una tarjeta de lealtad para mi negocio.')"
+        class="text-emeraldBrand font-semibold hover:underline underline-offset-4"
+      >
+        Escribir por WhatsApp →
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONFIRMACIÓN DE WHATSAPP (sin alert/confirm) -->
+  <div id="wa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/50 backdrop-blur-sm">
+    <div class="bg-white border border-borderWarm rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-wallet">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emeraldBrand">Mensaje listo para enviar</p>
+          <h3 id="modal-title" class="text-xl font-bold text-charcoal mt-0.5">Hablar por WhatsApp</h3>
+        </div>
+        <button type="button" onclick="closeWhatsAppModal()" class="w-8 h-8 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center text-lg leading-none" aria-label="Cerrar">
+          ×
+        </button>
+      </div>
+
+      <p class="text-xs text-muted mb-2">Este mensaje se abrirá prellenado en tu WhatsApp:</p>
+      <div id="modal-message" class="bg-cream border border-borderWarm rounded-2xl p-4 text-sm text-charcoal leading-relaxed mb-5"></div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <a
+          id="modal-wa-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="closeWhatsAppModal()"
+          class="flex-1 inline-flex items-center justify-center gap-2 bg-charcoal hover:bg-emeraldBrand text-white font-semibold text-sm py-3 px-4 rounded-[11px] transition-colors"
+        >
+          Abrir WhatsApp
+        </a>
+        <button
+          type="button"
+          onclick="copyMessage()"
+          id="btn-copy-msg"
+          class="inline-flex items-center justify-center bg-sand hover:bg-borderWarm/70 text-charcoal font-semibold text-sm py-3 px-4 rounded-[11px] transition-colors"
+        >
+          Copiar texto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LÓGICA INTERACTIVA -->
+  <script>
+    // Datos de los 3 negocios de ejemplo para el mockup de Wallet
+    const businesses = {
+      cafe: {
+        name: 'Café del Barrio',
+        category: 'Tarjeta de lealtad',
+        logo: '☕',
+        reward: '1 Latte gratis',
+        id: 'WL-CAFE-0482',
+        gradient: 'linear-gradient(155deg, #3C2F28 0%, #1B1C2B 100%)',
+        stampIcon: '☕',
+        accent: '#D96B27'
+      },
+      barber: {
+        name: 'Barbería La Esquina',
+        category: 'Club de clientes',
+        logo: '💈',
+        reward: 'Corte + Barba gratis',
+        id: 'WL-BRB-0194',
+        gradient: 'linear-gradient(155deg, #1E3231 0%, #1B1C2B 100%)',
+        stampIcon: '✂️',
+        accent: '#1B6B4A'
+      },
+      raspados: {
+        name: 'Raspados del Parque',
+        category: 'Tarjeta de sellos',
+        logo: '🍧',
+        reward: '1 Raspado grande gratis',
+        id: 'WL-RSP-0731',
+        gradient: 'linear-gradient(155deg, #8F4216 0%, #2C1E1C 100%)',
+        stampIcon: '🍧',
+        accent: '#D96B27'
+      }
+    };
+
+    const TOTAL_STAMPS = 8;
+    let currentBiz = 'cafe';
+    let currentStamps = 6;
+    let currentBilling = 'monthly';
+    let currentModalMessage = '';
+
+    // WHATSAPP_PHONE se define en la configuración, al inicio del <head>
+
+    function renderWallet(animateIndex = -1) {
+      const biz = businesses[currentBiz];
+      document.getElementById('wallet-card').style.background = biz.gradient;
+      document.getElementById('card-name').textContent = biz.name;
+      document.getElementById('card-category').textContent = biz.category;
+      document.getElementById('card-logo').textContent = biz.logo;
+      document.getElementById('card-reward').textContent = biz.reward;
+      document.getElementById('card-id').textContent = biz.id;
+      document.getElementById('card-count').textContent = `${currentStamps} / ${TOTAL_STAMPS}`;
+
+      const grid = document.getElementById('stamps-grid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < TOTAL_STAMPS; i++) {
+        const filled = i < currentStamps;
+        const circle = document.createElement('div');
+        circle.className = `w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-lg transition-all border ${
+          filled
+            ? 'bg-white text-charcoal border-white shadow-sm'
+            : 'bg-white/5 border-white/25 text-white/30 border-dashed'
+        }`;
+        if (i === animateIndex) {
+          circle.classList.add('stamp-pop');
+        }
+        circle.textContent = filled ? biz.stampIcon : (i + 1);
+        grid.appendChild(circle);
+      }
+
+      const banner = document.getElementById('reward-banner');
+      const btnAdd = document.getElementById('btn-add-stamp');
+      if (currentStamps >= TOTAL_STAMPS) {
+        banner.classList.remove('hidden');
+        btnAdd.textContent = 'Canjear y reiniciar';
+      } else {
+        banner.classList.add('hidden');
+        btnAdd.textContent = '+ Simular 1 sello';
+      }
+    }
+
+    function selectBusiness(key) {
+      currentBiz = key;
+      document.querySelectorAll('.biz-tab').forEach(tab => {
+        tab.classList.remove('bg-charcoal', 'text-white');
+        tab.classList.add('text-muted');
+      });
+      const activeTab = document.getElementById(`tab-${key}`);
+      activeTab.classList.add('bg-charcoal', 'text-white');
+      activeTab.classList.remove('text-muted');
+      renderWallet();
+    }
+
+    function addStamp() {
+      if (currentStamps >= TOTAL_STAMPS) {
+        currentStamps = 0;
+        renderWallet();
+      } else {
+        const idx = currentStamps;
+        currentStamps += 1;
+        renderWallet(idx);
+      }
+    }
+
+    function resetStamps() {
+      currentStamps = 6;
+      renderWallet();
+    }
+
+    // Selector Mensual / Anual
+    function setBilling(mode) {
+      currentBilling = mode;
+      const btnMonthly = document.getElementById('btn-monthly');
+      const btnAnnual = document.getElementById('btn-annual');
+
+      if (mode === 'monthly') {
+        btnMonthly.classList.add('bg-white', 'text-charcoal', 'shadow-sm');
+        btnMonthly.classList.remove('text-muted');
+        btnAnnual.classList.remove('bg-white', 'text-charcoal', 'shadow-sm');
+        btnAnnual.classList.add('text-muted');
+      } else {
+        btnAnnual.classList.add('bg-white', 'text-charcoal', 'shadow-sm');
+        btnAnnual.classList.remove('text-muted');
+        btnMonthly.classList.remove('bg-white', 'text-charcoal', 'shadow-sm');
+        btnMonthly.classList.add('text-muted');
+      }
+
+      document.querySelectorAll('[data-monthly]').forEach(el => {
+        el.textContent = mode === 'monthly' ? el.dataset.monthly : el.dataset.annual;
+      });
+      document.querySelectorAll('[data-period]').forEach(el => {
+        el.textContent = mode === 'monthly' ? 'MXN / mes' : 'MXN / año';
+      });
+    }
+
+    // Modal WhatsApp para paquetes y botones
+    function selectPackage(name, monthlyPrice, annualPrice) {
+      const priceLabel = currentBilling === 'monthly' ? `${monthlyPrice} (plan mensual)` : `${annualPrice} (plan anual, 2 meses gratis)`;
+      const msg = `Hola, quiero el paquete ${name} en ${priceLabel}. Me interesa tener mi tarjeta de lealtad digital lista para mi negocio.`;
+      openWhatsAppModal(name, msg);
+    }
+
+    function openWhatsAppModal(title, message) {
+      currentModalMessage = message;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      document.getElementById('modal-wa-link').href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+      document.getElementById('btn-copy-msg').textContent = 'Copiar texto';
+      const modal = document.getElementById('wa-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWhatsAppModal() {
+      const modal = document.getElementById('wa-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyMessage() {
+      const textarea = document.createElement('textarea');
+      textarea.value = currentModalMessage;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      document.getElementById('btn-copy-msg').textContent = '¡Copiado!';
+    }
+
+    // Acordeón FAQ
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      button.setAttribute('aria-expanded', item.classList.toggle('open'));
+    }
+
+    // Cerrar modal haciendo clic fuera
+    document.getElementById('wa-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'wa-modal') closeWhatsAppModal();
+    });
+
+    // Inicializar vista
+    renderWallet();
+  </script>
+</body>
+</html>
