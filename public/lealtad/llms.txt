@@ -1,0 +1,41 @@
+# WalletLocal: tarjetas de lealtad digitales en Apple Wallet y Google Wallet
+
+> Servicio llave en mano de Julia Gómez para que negocios locales de México cambien su tarjeta de sellos de cartón por una digital. Los clientes no descargan ninguna app y la tarjeta queda lista en menos de 48 horas.
+
+## Cómo funciona
+
+1. El cliente escanea un código QR en el mostrador y guarda la tarjeta en Apple Wallet (iPhone) o Google Wallet (Android).
+2. Acumula un sello con cada visita.
+3. Al completar los sellos, canjea su premio en caja.
+
+## Precios (MXN)
+
+En el plan anual se pagan 10 meses y 2 son gratis.
+
+| Plan | Mensual | Anual | Setup único | Incluye |
+| --- | --- | --- | --- | --- |
+| Básico | $299 | $2,990 | $790 | 1 sucursal, diseño con logo y colores, QR de mostrador, acumulación de sellos |
+| Pro | $399 | $3,990 | $1,200 | Todo lo del Básico, 1 mensaje push al mes, tablero de clientes activos, canje desde el celular del cajero, soporte por WhatsApp |
+| Multi-Sucursal | $699 | $6,990 | $1,900 | Hasta 3 sucursales (+$200 por sucursal extra), diseño premium, push ilimitadas, capacitación de 20 minutos |
+
+El plan mensual se puede cancelar cuando sea, sin contrato forzoso.
+
+## Cobertura
+
+- Hermosillo, Sonora
+- Todo México, de forma remota
+
+## Negocios ideales
+
+- Cafeterías
+- Barberías
+- Raspados
+- Taquerías
+- Consultorios
+
+## Enlaces
+
+- [Landing y demo interactiva](https://lealtad.juliagomezg.com/)
+- [Paquetes](https://lealtad.juliagomezg.com/#paquetes)
+- [Preguntas frecuentes](https://lealtad.juliagomezg.com/#preguntas)
+- [Julia Gómez](https://www.juliagomezg.com/)

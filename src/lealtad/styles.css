@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer components{
+.dot-grid{background-color:#ececf0;background-image:radial-gradient(#c6c6d0 1px,transparent 1.3px);background-size:22px 22px}
+.display{font-family:Anybody,sans-serif;font-weight:900;font-stretch:112%;letter-spacing:-.015em}
+.display-bold{font-family:Anybody,sans-serif;font-weight:800;font-stretch:112%}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2f6fe8}
+.handle{position:absolute;width:9px;height:9px;border:1.5px solid #2f6fe8;background:#fff}
+}
