@@ -149,6 +149,7 @@ export const raspadosCase = {
     contact: { label: 'Let’s connect', title: 'Do you have a project with social impact?', cta: 'Message me on WhatsApp →', footer: 'Julia Gómez © 2026 · All rights reserved' }
   },
   projects: [
+    { kind: 'propio', title: 'Tarjetas de lealtad digitales', link: 'https://lealtad.juliagomezg.com/', es: { group: 'Servicio propio', line: 'Tarjetas de sellos en Apple Wallet y Google Wallet.' }, en: { group: 'Own service', line: 'Digital stamp cards for Apple Wallet and Google Wallet.' } },
     { kind: 'propio', title: 'plAIground', link: 'https://tryplaiground.lovable.app/', es: { group: 'Producto propio', line: 'Simulador de carreras con IA real para adolescentes.' }, en: { group: 'Own product', line: 'Career simulator with real AI for teens.' } },
     { kind: 'propio', title: 'Borrador', es: { group: 'Producto propio', line: 'Estudio de escritura para tu primera historia.' }, en: { group: 'Own product', line: 'A writing studio for your first story.' } },
     { kind: 'propio', title: 'Grabadora IA', es: { group: 'Herramienta propia', line: 'Graba y transcribe en local con modelos propios.' }, en: { group: 'Own tool', line: 'Records and transcribes locally with its own models.' } },
